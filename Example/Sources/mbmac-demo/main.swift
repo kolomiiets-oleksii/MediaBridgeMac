@@ -1,0 +1,28 @@
+import Foundation
+import MediaBridgeMac
+
+let library = MacMusicLibrary()
+do {
+    let all = try await library.fetch()
+    let songs = all.filter { $0.kind == .song }
+    print("items \(all.count), songs \(songs.count), cloud \(songs.filter(\.isCloud).count)")
+
+    print("\nTop played")
+    for song in try await library.fetch(.all.of(kinds: [.song]).sorted(by: .playCount, .reverse).limit(5)) {
+        print("  \(song.playCount)x  \(song.title) - \(song.artist ?? "?")")
+    }
+
+    print("\nMost skipped")
+    for song in try await library.fetch(.all.of(kinds: [.song]).sorted(by: .skipCount, .reverse).limit(5)) {
+        print("  \(song.skipCount)x  \(song.title) - \(song.artist ?? "?")")
+    }
+
+    let playlists = try await library.playlists()
+    print("\nPlaylists \(playlists.count) (\(playlists.filter { !$0.isSystem }.count) user)")
+    for playlist in playlists.filter({ !$0.isSystem }).prefix(5) {
+        print("  \(playlist.name): \(playlist.songIDs.count)")
+    }
+} catch {
+    FileHandle.standardError.write(Data("error: \(error)\n".utf8))
+    exit(1)
+}
