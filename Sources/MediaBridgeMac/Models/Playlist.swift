@@ -4,7 +4,7 @@ public struct Playlist: Sendable, Hashable, Identifiable {
     public let id: UInt64
     public var name: String
     public var kind: Kind
-    /// Built-in Music playlist (Library, Music, Downloaded...).
+    /// Built-in Music playlist: the Library master playlist and Apple's distinguished ones (Music, Favourite Songs, ...).
     public var isSystem: Bool
     /// IDs of the items in order; resolve with `MacMusicLibrary.songs(in:)`.
     public var songIDs: [UInt64]
