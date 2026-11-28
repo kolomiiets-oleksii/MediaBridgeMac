@@ -21,6 +21,23 @@ public struct ITLibraryEngine: LibraryEngine {
         }
     }
 
+    /// `ITLibraryDidChangeNotification` (macOS 13+) arrives on the distributed notification center.
+    public func changes() -> AsyncStream<Void> {
+        AsyncStream { continuation in
+            let observer = ObserverBox(DistributedNotificationCenter.default().addObserver(
+                forName: .init("ITLibraryDidChangeNotification"), object: nil, queue: nil
+            ) { _ in continuation.yield() })
+            continuation.onTermination = { _ in
+                DistributedNotificationCenter.default().removeObserver(observer.token)
+            }
+        }
+    }
+
+    private final class ObserverBox: @unchecked Sendable {
+        let token: NSObjectProtocol
+        init(_ token: NSObjectProtocol) { self.token = token }
+    }
+
     private static func snapshot() throws -> LibrarySnapshot {
         let library = try ITLibrary(apiVersion: "1.1")
         let songs = library.allMediaItems.map(Self.song)

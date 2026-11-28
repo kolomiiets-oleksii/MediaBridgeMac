@@ -2,6 +2,18 @@ import Foundation
 import MediaBridgeMac
 
 let library = MacMusicLibrary()
+
+// `mbmac-demo watch`: print one line per library change until stopped (Ctrl-C).
+if CommandLine.arguments.dropFirst().first == "watch" {
+    setvbuf(stdout, nil, _IOLBF, 0)  // line-buffered so piped output shows each change
+    print("watching; change something in Music (rate, play, add to playlist)...")
+    for await _ in await library.changes() {
+        let count = (try? await library.fetch().count).map(String.init) ?? "?"
+        print("\(Date().formatted(date: .omitted, time: .standard)) library changed, \(count) items")
+    }
+    exit(0)
+}
+
 do {
     let all = try await library.fetch()
     let songs = all.filter { $0.kind == .song }

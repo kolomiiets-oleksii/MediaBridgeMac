@@ -24,6 +24,26 @@ public actor MacMusicLibrary {
         return playlist.songIDs.compactMap { byID[$0] }
     }
 
+    /// One element per library change. The cache is dropped before each element is delivered,
+    /// so the next `fetch` sees the new library. The stream ends when the engine's stream ends
+    /// or the consumer stops iterating.
+    public func changes() -> AsyncStream<Void> {
+        let source = engine.changes()
+        let (stream, continuation) = AsyncStream<Void>.makeStream()
+        let task = Task { [weak self] in
+            for await _ in source {
+                guard let self else { break }
+                await self.invalidate()
+                continuation.yield()
+            }
+            continuation.finish()
+        }
+        continuation.onTermination = { _ in task.cancel() }
+        return stream
+    }
+
+    private func invalidate() { cache = nil }
+
     public func reload() async throws(MacMusicLibraryError) {
         cache = try await engine.load()
     }
