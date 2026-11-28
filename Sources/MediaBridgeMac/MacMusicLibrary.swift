@@ -1,4 +1,4 @@
-/// Read-only access to the Music.app library on this Mac.
+/// Read-only access to the Music.app library of the Mac the app runs on, for the signed-in user.
 ///
 /// Loads the library once and serves queries from memory; call `reload()` to refresh.
 public actor MacMusicLibrary {

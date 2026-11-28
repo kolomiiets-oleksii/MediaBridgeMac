@@ -6,10 +6,10 @@ STATUS: proof of concept (see the open PR). Spike and evidence: `Spikes/ITLibrar
 A small Swift package that READS the Music.app library on a Mac, as typed models. Sibling of MediaBridge (iOS, MediaPlayer). Read-only. No playback, no editing. Combining iPhone and Mac data is the job of the consuming app, not this package.
 
 ## Reach (answer to "does iTunes mean all platforms?")
-No. `ITLibrary` reads the library of the Music app on THIS Mac, on macOS (and Mac Catalyst). It is not a cross-platform API.
+No. `ITLibrary` reads the Music library of the Mac the app runs on, on macOS (and Mac Catalyst). It is not a cross-platform API.
 - iPhone/iPad/Vision: MediaBridge (MediaPlayer), on the device itself.
 - Mac: this package.
-- Apple Music songs you added to the library show up on the Mac through iCloud Music Library (89% of this Mac's songs are cloud items). Files that exist only on the iPhone and are not synced do not (UNVERIFIED, test it).
+- Apple Music songs you added to the library show up on the Mac through iCloud Music Library (89% of the test Mac's songs are cloud items). Files that exist only on the iPhone and are not synced do not (UNVERIFIED, test it).
 - Windows iTunes, Android, Spotify, other apps: not covered. Each would be its own reader.
 
 ## Naming (pattern)
@@ -56,8 +56,8 @@ for await _ in library.changes { /* refetch */ }
 | 1 | Package skeleton, CI (build on macOS runner), README stub | `swift build` green on CI |
 | 2 | Models + `LibraryEngine` + `ITLibraryEngine` snapshotting | maps spike fields; stub-engine tests green |
 | 3 | `MacMusicLibrary.fetch` + in-memory query + playlists | business-logic tests (filter, sort, limit, kind) green |
-| 4 | Change stream from `ITLibraryDidChangeNotification` | verified by hand on this Mac (needs real Music.app; not unit-testable) |
-| 5 | Example app/CLI + README + DocC | runs on this Mac, screenshot in PR |
+| 4 | Change stream from `ITLibraryDidChangeNotification` | verified by hand on a real Mac (needs real Music.app; not unit-testable) |
+| 5 | Example app/CLI + README + DocC | runs on a real Mac, output in PR |
 | 6 | 0.1.0 release (user approval, public repo decision) | tag + GitHub release |
 | 7 | Consumer adapter (in the consuming app) | out of scope here |
 Tests follow the standing rule: unit tests for business logic only (mapping, filter, sort, counts); no UI or appearance tests; no delays or timing.

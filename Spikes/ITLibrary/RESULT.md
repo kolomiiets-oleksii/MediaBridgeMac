@@ -1,6 +1,6 @@
 # Spike result: ITLibrary as a macOS reader SDK (2026-11-27)
 
-Run: `swiftc -O main.swift -o <out> && <out>` on macOS 27.0.1, Music 13.7. Unsigned ad-hoc CLI, no prompt, no entitlement, no Apple developer account. This Mac's library only (2210 songs). Not run in a sandboxed app.
+Run: `swiftc -O main.swift -o <out> && <out>` on macOS 27.0.1, Music 13.7. Unsigned ad-hoc CLI, no prompt, no entitlement, no Apple developer account. One test Mac's library (2210 songs). Not run in a sandboxed app.
 
 ## Works
 | Check | Result |

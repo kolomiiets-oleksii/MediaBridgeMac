@@ -1,15 +1,49 @@
 # MediaBridgeMac
 
-Read the Music.app library on a Mac as typed, `Sendable` Swift models. Sibling of [MediaBridge](https://github.com/kolomiiets-oleksii/MediaBridge) (iOS, MediaPlayer). Read-only, built on `iTunesLibrary`.
+A Swift package for macOS apps: read the user's Music.app library as typed, `Sendable` Swift models. Sibling of [MediaBridge](https://github.com/kolomiiets-oleksii/MediaBridge) (iOS, MediaPlayer). Read-only, built on `iTunesLibrary`.
 
 **Status: proof of concept.** See `PLAN.md` and `Spikes/ITLibrary/RESULT.md`.
+
+Requires macOS 13+, Swift 6.
+
+## Usage
 
 ```swift
 import MediaBridgeMac
 
 let library = MacMusicLibrary()
+
+// Songs: filter, sort, limit. Runs in memory over one loaded snapshot.
 let top = try await library.fetch(.all.of(kinds: [.song]).sorted(by: .playCount, .reverse).limit(25))
-let playlists = try await library.playlists()
+let recent = try await library.fetch(.all.added(after: .now.addingTimeInterval(-30 * 86_400)))
+let search = try await library.fetch(.all.matching(text: "beatles"))   // title, artist, album, album artist
+
+// Playlists, and the songs of one in playlist order.
+let playlists = try await library.playlists().filter { !$0.isSystem }
+let songs = try await library.songs(in: playlists[0])
+
+// Changes: one element per library change; the next fetch sees the new library.
+for await _ in await library.changes() {
+    print("library now has \(try await library.fetch().count) items")
+}
 ```
 
-Run the demo: `cd Example && swift run mbmac-demo`. Tests: `swift test`.
+- The library loads once on first use and is served from memory. `reload()` refreshes it by hand; `changes()` drops the cache for you.
+- Errors are typed: `MacMusicLibraryError.libraryUnavailable` when Music is not set up or the framework refuses.
+- `MacMusicLibrary(engine:)` takes any `LibraryEngine`, for tests or a custom source.
+
+## What it can read
+
+Your app reads the Music library of the Mac it runs on, for the signed-in macOS user. It cannot reach another Mac, an iPhone or the Apple Music catalog: no network, no iCloud API, no playback, no writes. Cloud songs appear as library entries (`Song.isCloud`), with the same metadata.
+
+## Sandbox
+
+A sandboxed, hardened-runtime app reads library metadata (songs, playlists, counts, dates) with the App Sandbox entitlement alone; no Music entitlement is needed. `com.apple.security.assets.music.read-only` is only for reading the audio files, which this package does not do. Checked with ad-hoc signing; Developer ID and App Store signing are not tested. Details: [`Spikes/Sandbox/RESULT.md`](Spikes/Sandbox/RESULT.md).
+
+## Demo and tests
+
+```sh
+cd Example && swift run mbmac-demo         # counts, top played, most skipped, playlists
+cd Example && swift run mbmac-demo watch   # one line per library change, Ctrl-C to stop
+swift test
+```

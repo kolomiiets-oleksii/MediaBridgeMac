@@ -1,0 +1,43 @@
+# ``MediaBridgeMac``
+
+Read the user's Music.app library from a macOS app as typed, `Sendable` Swift models.
+
+## Overview
+
+``MacMusicLibrary`` loads the Music library of the Mac your app runs on (the signed-in user's) once through `iTunesLibrary` and serves queries from memory. It is read-only: no playback, no writes, no network.
+
+```swift
+let library = MacMusicLibrary()
+let top = try await library.fetch(.all.of(kinds: [.song]).sorted(by: .playCount, .reverse).limit(25))
+let playlists = try await library.playlists().filter { !$0.isSystem }
+let songs = try await library.songs(in: playlists[0])
+```
+
+Build a ``SongQuery`` by chaining filters (text, kinds, cloud, date added), one sort key and a limit. ``MacMusicLibrary/changes()`` emits once per library change and drops the cached snapshot, so the next fetch sees the new library.
+
+A sandboxed app reads library metadata with the App Sandbox entitlement alone. The Music read-only entitlement is only needed to read audio files, which this package does not do.
+
+## Topics
+
+### Library
+
+- ``MacMusicLibrary``
+- ``MacMusicLibraryError``
+
+### Models
+
+- ``Song``
+- ``Playlist``
+- ``MediaKind``
+
+### Queries
+
+- ``SongQuery``
+- ``SongSortKey``
+- ``SortOrder``
+
+### Custom sources
+
+- ``LibraryEngine``
+- ``LibrarySnapshot``
+- ``ITLibraryEngine``
