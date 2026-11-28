@@ -65,8 +65,9 @@ Tests follow the standing rule: unit tests for business logic only (mapping, fil
 ## Risks and unknowns
 - No store ID or ISRC: cross-source matching with iOS data is fuzzy (title, artist, duration).
 - `ITLibrary` is synchronous ObjC from 2012-2016; no deprecation found, no replacement from Apple. MusicKit `MusicLibraryRequest` (macOS 14+) is the fallback behind the same API.
-- Not tested: sandboxed app and Music entitlement, change notifications, ID stability after a Music restart, libraries of 50k+ songs, podcasts/audiobooks/movies, iCloud Music Library off.
-- Docs require a code-signed app; the ad-hoc CLI spike worked. Verify in the Example app.
+- Checked 2026-11-28: sandboxed + hardened-runtime app reads metadata with no Music entitlement (`Spikes/Sandbox/RESULT.md`); 50k synthetic songs query in ~300 ms (debug).
+- Not tested: change notification on a real library, ID stability after a Music restart, podcasts/audiobooks/movies, iCloud Music Library off, Developer ID / App Store signing.
+- Docs require a code-signed app; the ad-hoc CLI and an ad-hoc signed sandboxed bundle both worked.
 
 ## Competitors / prior art (GitHub search, 2026-11-27)
 Searched repos by name and code (`import iTunesLibrary`, Swift). Method limits: GitHub search only; no Swift Package Index, no web search. Absence is "not found", not proof.
