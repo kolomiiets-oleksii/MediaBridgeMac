@@ -2,7 +2,7 @@
 
 A Swift package for macOS apps: read the user's Music.app library as typed, `Sendable` Swift models. Sibling of [MediaBridge](https://github.com/kolomiiets-oleksii/MediaBridge) (iOS, MediaPlayer). Read-only, built on `iTunesLibrary`.
 
-**Status: proof of concept.** See `PLAN.md` and `Spikes/ITLibrary/RESULT.md`.
+**Status: proof of concept.** See `PLAN.md`.
 
 Requires macOS 13+, Swift 6.
 
@@ -38,7 +38,7 @@ Your app reads the Music library of the Mac it runs on, for the signed-in macOS 
 
 ## Sandbox
 
-A sandboxed, hardened-runtime app reads library metadata (songs, playlists, counts, dates) with the App Sandbox entitlement alone; no Music entitlement is needed. `com.apple.security.assets.music.read-only` is only for reading the audio files, which this package does not do. Checked with ad-hoc signing; Developer ID and App Store signing are not tested. Details: [`Spikes/Sandbox/RESULT.md`](Spikes/Sandbox/RESULT.md).
+A sandboxed, hardened-runtime app reads library metadata (songs, playlists, counts, dates) with the App Sandbox entitlement alone; no Music entitlement is needed. `com.apple.security.assets.music.read-only` is only for reading the audio files, which this package does not do. Checked with ad-hoc signing; Developer ID and App Store signing are not tested.
 
 ## Demo and tests
 

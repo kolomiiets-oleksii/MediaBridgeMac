@@ -1,6 +1,6 @@
 # MediaBridgeMac: plan (draft, 2026-11-27)
 
-STATUS: proof of concept (see the open PR). Spike and evidence: `Spikes/ITLibrary/` (`RESULT.md`).
+STATUS: proof of concept (see the open PR).
 
 ## What it is
 A small Swift package that READS the Music.app library on a Mac, as typed models. Sibling of MediaBridge (iOS, MediaPlayer). Read-only. No playback, no editing. Combining iPhone and Mac data is the job of the consuming app, not this package.
@@ -33,7 +33,6 @@ MediaBridgeMac/
     MacMusicLibrary.swift  public entry: fetch, playlists, changes
   Tests/                   business logic only, against a stub engine
   Example/                 tiny Mac app or CLI that lists the library
-  Spikes/ITLibrary/        kept as evidence
   README.md CHANGELOG.md LICENSE CONTRIBUTING.md
 ```
 macOS 13 because `ITLibraryDidChangeNotification` is macOS 13+. (ITLibrary itself works from 10.14; lowering it costs the change stream.)
@@ -65,7 +64,7 @@ Tests follow the standing rule: unit tests for business logic only (mapping, fil
 ## Risks and unknowns
 - No store ID or ISRC: cross-source matching with iOS data is fuzzy (title, artist, duration).
 - `ITLibrary` is synchronous ObjC from 2012-2016; no deprecation found, no replacement from Apple. MusicKit `MusicLibraryRequest` (macOS 14+) is the fallback behind the same API.
-- Checked 2026-11-28: sandboxed + hardened-runtime app reads metadata with no Music entitlement (`Spikes/Sandbox/RESULT.md`); 50k synthetic songs query in ~300 ms (debug).
+- Checked 2026-11-28: sandboxed + hardened-runtime app reads metadata with no Music entitlement; 50k synthetic songs query in ~300 ms (debug).
 - Not tested: change notification on a real library, ID stability after a Music restart, podcasts/audiobooks/movies, iCloud Music Library off, Developer ID / App Store signing.
 - Docs require a code-signed app; the ad-hoc CLI and an ad-hoc signed sandboxed bundle both worked.
 
