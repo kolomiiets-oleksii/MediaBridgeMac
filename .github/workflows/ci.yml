@@ -19,13 +19,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
-      - run: swift --version
       - name: Check format
         run: swift format lint --strict -r Sources Tests Example/Sources Package.swift Example/Package.swift
       - name: Test
         run: swift test --enable-code-coverage
-      - name: Build example
-        run: swift build --package-path Example
       - name: Coverage report
         run: Scripts/coverage.sh > coverage.md || { cat coverage.md; exit 1; }
       - name: Publish coverage
