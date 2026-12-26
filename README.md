@@ -52,7 +52,7 @@ A sandboxed, hardened-runtime app reads library metadata (songs, playlists, coun
 ## Demo and tests
 
 ```sh
-cd Example && swift run mbmac-app          # window: playlists, songs, search
+cd Example && swift run mbmac-app          # AppKit window with a table of songs
 cd Example && swift run mbmac-demo         # counts, top played, most skipped, playlists
 cd Example && swift run mbmac-demo watch   # one line per library change, Ctrl-C to stop
 swift test

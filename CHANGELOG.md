@@ -11,4 +11,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - `MacMusicLibrary`: read songs and playlists from the Music library on macOS.
 - `SongQuery`: filter, sort and limit songs.
 - `MacMusicLibrary.changes()` (experimental): one element per library change.
-- SwiftUI example app in `Example/`.
+- AppKit example app in `Example/`.
