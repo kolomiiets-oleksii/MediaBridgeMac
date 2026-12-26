@@ -1,4 +1,4 @@
-/// Kind of a library item. Raw values match `ITLibMediaItemMediaKind`.
+/// Kind of a library item.
 public enum MediaKind: Sendable, Hashable {
     /// A song.
     case song

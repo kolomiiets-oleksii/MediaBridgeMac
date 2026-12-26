@@ -8,7 +8,7 @@ public enum SongSortKey: Sendable {
     case playCount
     /// Times skipped.
     case skipCount
-    /// Last played date; never played sorts first.
+    /// Last played date; never played counts as oldest.
     case lastPlayed
     /// Date added to the library.
     case dateAdded
