@@ -4,7 +4,3 @@
 .swiftpm/
 xcuserdata/
 DerivedData/
-.team/
-.claude/worktrees/
-.claude/settings.json
-Spikes/

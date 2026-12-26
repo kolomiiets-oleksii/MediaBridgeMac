@@ -2,7 +2,7 @@
 
 A Swift package for macOS apps: read the user's Music.app library as typed, `Sendable` Swift models. Sibling of [MediaBridge](https://github.com/kolomiiets-oleksii/MediaBridge) (iOS, MediaPlayer). Read-only, built on `iTunesLibrary`.
 
-**Status: proof of concept.** See `PLAN.md`.
+**Status: proof of concept.**
 
 Requires macOS 13+, Swift 6.
 
