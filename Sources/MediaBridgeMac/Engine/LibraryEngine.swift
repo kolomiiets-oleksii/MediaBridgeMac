@@ -3,7 +3,8 @@ struct LibrarySnapshot: Sendable {
     var songs: [Song]
     var playlists: [Playlist]
     init(songs: [Song] = [], playlists: [Playlist] = []) {
-        self.songs = songs; self.playlists = playlists
+        self.songs = songs
+        self.playlists = playlists
     }
 }
 

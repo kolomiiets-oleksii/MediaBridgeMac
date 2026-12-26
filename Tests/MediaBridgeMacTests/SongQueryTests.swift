@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+
 @testable import MediaBridgeMac
 
 struct StubEngine: LibraryEngine {
@@ -51,13 +52,18 @@ private let songs: [Song] = [
 @Suite struct MacMusicLibraryTests {
     @Test func playlistSongsKeepOrderAndSkipMissingIDs() async throws {
         let playlist = Playlist(id: 10, name: "Mix", songIDs: [3, 99, 1])
-        let library = MacMusicLibrary(engine: StubEngine(snapshot: LibrarySnapshot(songs: songs, playlists: [playlist])))
+        let library = MacMusicLibrary(
+            engine: StubEngine(snapshot: LibrarySnapshot(songs: songs, playlists: [playlist])))
         #expect(try await library.songs(in: playlist).map(\.id) == [3, 1])
         #expect(try await library.playlists().map(\.name) == ["Mix"])
     }
 
     @Test func fetchServesFromCacheUntilReload() async throws {
-        actor Counter { var n = 0; func bump() { n += 1 }; var value: Int { n } }
+        actor Counter {
+            var n = 0
+            func bump() { n += 1 }
+            var value: Int { n }
+        }
         let counter = Counter()
         struct CountingEngine: LibraryEngine {
             let counter: Counter
@@ -67,7 +73,8 @@ private let songs: [Song] = [
             }
         }
         let library = MacMusicLibrary(engine: CountingEngine(counter: counter))
-        _ = try await library.fetch(); _ = try await library.fetch()
+        _ = try await library.fetch()
+        _ = try await library.fetch()
         #expect(await counter.value == 1)
         try await library.reload()
         #expect(await counter.value == 2)
@@ -85,7 +92,13 @@ private let songs: [Song] = [
 @Suite struct ChangeStreamTests {
     /// Engine whose library content differs per load and whose change signal is driven by the test.
     final class ScriptedEngine: LibraryEngine, Sendable {
-        actor Counter { private var n = 0; func next() -> Int { n += 1; return n } }
+        actor Counter {
+            private var n = 0
+            func next() -> Int {
+                n += 1
+                return n
+            }
+        }
         private let loads = Counter()
         let signals: AsyncStream<Void>
         let send: AsyncStream<Void>.Continuation

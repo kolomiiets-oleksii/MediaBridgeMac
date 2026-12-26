@@ -1,0 +1,13 @@
+@Tutorials(name: "MediaBridgeMac") {
+    @Intro(title: "Meet MediaBridgeMac") {
+        Read the Music library of a Mac from your own code.
+    }
+
+    @Chapter(name: "Getting started") {
+        Build a tool that prints your most played songs.
+
+        @Image(source: "tutorial-chapter.png", alt: "Bars showing play counts")
+
+        @TutorialReference(tutorial: "doc:ReadYourLibrary")
+    }
+}

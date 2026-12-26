@@ -12,7 +12,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - `SongQuery`: filter, sort and limit songs.
 - `MacMusicLibrary.changes()` (experimental): one element per library change.
 - AppKit example app in `Example/`.
-- Getting Started guide in the documentation.
+- Getting Started guide and tutorial in the documentation.
+- Format check, tests and coverage report in CI.
 
 [Unreleased]: https://github.com/kolomiiets-oleksii/MediaBridgeMac/compare/0.1.0...HEAD
 [0.1.0]: https://github.com/kolomiiets-oleksii/MediaBridgeMac/releases/tag/0.1.0

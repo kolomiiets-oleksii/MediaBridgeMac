@@ -1,0 +1,35 @@
+name: CI
+
+# macOS runners are the costly part: run only on pull requests that touch code.
+on:
+  pull_request:
+    paths: ['Sources/**', 'Tests/**', 'Package.swift', '.swift-format', 'Scripts/**', '.github/workflows/ci.yml']
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  test:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check format
+        run: swift format lint --strict -r Sources Tests Example/Sources Package.swift Example/Package.swift
+      - name: Test
+        run: swift test --enable-code-coverage
+      - name: Coverage report
+        run: Scripts/coverage.sh > coverage.md || { cat coverage.md; exit 1; }
+      - name: Publish coverage
+        run: cat coverage.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment coverage on the pull request
+        # Pull requests from forks get a read-only token, so they only get the job summary.
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment ${{ github.event.pull_request.number }} --body-file coverage.md --edit-last --create-if-none
