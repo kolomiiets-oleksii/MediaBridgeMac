@@ -4,27 +4,46 @@ import Foundation
 public struct Song: Sendable, Hashable, Identifiable {
     /// Persistent ID of the item in the Music library. Not comparable to iOS `MPMediaEntityPersistentID`.
     public let id: UInt64
+    /// Title.
     public var title: String
+    /// Artist name.
     public var artist: String?
+    /// Album title.
     public var albumTitle: String?
+    /// Album artist.
     public var albumArtist: String?
+    /// Genre; empty if not set.
     public var genre: String
+    /// Composer; empty if not set.
     public var composer: String
+    /// What sort of item this is.
     public var kind: MediaKind
+    /// Times played.
     public var playCount: Int
+    /// Times skipped.
     public var skipCount: Int
+    /// Rating from 0 to 100.
     public var rating: Int
+    /// Length in seconds.
     public var duration: TimeInterval
+    /// Release date.
     public var releaseDate: Date?
+    /// When the item was added to the library.
     public var dateAdded: Date?
+    /// When the item was last played.
     public var lastPlayedDate: Date?
+    /// Track number on the album.
     public var trackNumber: Int
+    /// Disc number.
     public var discNumber: Int
+    /// Whether the item is a cloud item rather than a local file.
     public var isCloud: Bool
+    /// Whether the item is DRM protected.
     public var isDRMProtected: Bool
+    /// Whether artwork is available. The artwork itself is not exposed.
     public var hasArtwork: Bool
 
-    public init(
+    init(
         id: UInt64, title: String, artist: String? = nil, albumTitle: String? = nil,
         albumArtist: String? = nil, genre: String = "", composer: String = "",
         kind: MediaKind = .song, playCount: Int = 0, skipCount: Int = 0, rating: Int = 0,

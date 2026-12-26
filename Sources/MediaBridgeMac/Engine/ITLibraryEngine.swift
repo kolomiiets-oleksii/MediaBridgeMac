@@ -3,10 +3,10 @@ import iTunesLibrary
 
 /// The only file that imports `iTunesLibrary`. `ITLib*` objects are not `Sendable`,
 /// so they never leave `snapshot()`; callers only see value types.
-public struct ITLibraryEngine: LibraryEngine {
-    public init() {}
+struct ITLibraryEngine: LibraryEngine {
+    init() {}
 
-    public func load() async throws(MacMusicLibraryError) -> LibrarySnapshot {
+    func load() async throws(MacMusicLibraryError) -> LibrarySnapshot {
         // Detached: the framework is synchronous and loads the whole library (~300 ms per 2k songs).
         let task = Task.detached(priority: .userInitiated) { () -> Result<LibrarySnapshot, MacMusicLibraryError> in
             do {
@@ -22,7 +22,7 @@ public struct ITLibraryEngine: LibraryEngine {
     }
 
     /// `ITLibraryDidChangeNotification` (macOS 13+) arrives on the distributed notification center.
-    public func changes() -> AsyncStream<Void> {
+    func changes() -> AsyncStream<Void> {
         AsyncStream { continuation in
             let observer = ObserverBox(DistributedNotificationCenter.default().addObserver(
                 forName: .init("ITLibraryDidChangeNotification"), object: nil, queue: nil

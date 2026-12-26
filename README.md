@@ -22,7 +22,7 @@ let search = try await library.fetch(.all.matching(text: "beatles"))   // title,
 let playlists = try await library.playlists().filter { !$0.isSystem }
 let songs = try await library.songs(in: playlists[0])
 
-// Changes: one element per library change; the next fetch sees the new library.
+// Changes (experimental): one element per library change; the next fetch sees the new library.
 for await _ in await library.changes() {
     print("library now has \(try await library.fetch().count) items")
 }
@@ -30,7 +30,6 @@ for await _ in await library.changes() {
 
 - The library loads once on first use and is served from memory. `reload()` refreshes it by hand; `changes()` drops the cache for you.
 - Errors are typed: `MacMusicLibraryError.libraryUnavailable` when Music is not set up or the framework refuses.
-- `MacMusicLibrary(engine:)` takes any `LibraryEngine`, for tests or a custom source.
 
 ## What it can read
 

@@ -13,7 +13,7 @@ let playlists = try await library.playlists().filter { !$0.isSystem }
 let songs = try await library.songs(in: playlists[0])
 ```
 
-Build a ``SongQuery`` by chaining filters (text, kinds, cloud, date added), one sort key and a limit. ``MacMusicLibrary/changes()`` emits once per library change and drops the cached snapshot, so the next fetch sees the new library.
+Build a ``SongQuery`` by chaining filters (text, kinds, cloud, date added), one sort key and a limit. ``MacMusicLibrary/changes()`` (experimental) emits once per library change and drops the cached snapshot, so the next fetch sees the new library.
 
 A sandboxed app reads library metadata with the App Sandbox entitlement alone. The Music read-only entitlement is only needed to read audio files, which this package does not do.
 
@@ -34,10 +34,3 @@ A sandboxed app reads library metadata with the App Sandbox entitlement alone. T
 
 - ``SongQuery``
 - ``SongSortKey``
-- ``SortOrder``
-
-### Custom sources
-
-- ``LibraryEngine``
-- ``LibrarySnapshot``
-- ``ITLibraryEngine``

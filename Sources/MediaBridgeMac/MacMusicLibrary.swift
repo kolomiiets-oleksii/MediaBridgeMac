@@ -5,15 +5,18 @@ public actor MacMusicLibrary {
     private let engine: any LibraryEngine
     private var cache: LibrarySnapshot?
 
+    /// Creates a reader for the Music library. Nothing is loaded until first use.
     public init() { self.engine = ITLibraryEngine() }
 
-    /// For tests and custom sources.
-    public init(engine: any LibraryEngine) { self.engine = engine }
+    /// For tests.
+    init(engine: any LibraryEngine) { self.engine = engine }
 
+    /// Songs and other media items matching `query`; by default all of them, sorted by title.
     public func fetch(_ query: SongQuery = .all) async throws(MacMusicLibraryError) -> [Song] {
         query.apply(to: try await snapshot().songs)
     }
 
+    /// All playlists, including built-in ones (see `Playlist.isSystem`).
     public func playlists() async throws(MacMusicLibraryError) -> [Playlist] {
         try await snapshot().playlists
     }
@@ -24,6 +27,8 @@ public actor MacMusicLibrary {
         return playlist.songIDs.compactMap { byID[$0] }
     }
 
+    /// Experimental: the system change signal is not yet verified against a real library.
+    ///
     /// One element per library change. The cache is dropped before each element is delivered,
     /// so the next `fetch` sees the new library. The stream ends when the engine's stream ends
     /// or the consumer stops iterating.
@@ -44,6 +49,7 @@ public actor MacMusicLibrary {
 
     private func invalidate() { cache = nil }
 
+    /// Loads the library again, replacing the cached copy.
     public func reload() async throws(MacMusicLibraryError) {
         cache = try await engine.load()
     }
