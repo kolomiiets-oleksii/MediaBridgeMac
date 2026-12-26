@@ -4,8 +4,6 @@ import iTunesLibrary
 /// The only file that imports `iTunesLibrary`. `ITLib*` objects are not `Sendable`,
 /// so they never leave `snapshot()`; callers only see value types.
 struct ITLibraryEngine: LibraryEngine {
-    init() {}
-
     func load() async throws(MacMusicLibraryError) -> LibrarySnapshot {
         // Detached: the framework is synchronous and loads the whole library (~300 ms per 2k songs).
         let task = Task.detached(priority: .userInitiated) { () -> Result<LibrarySnapshot, MacMusicLibraryError> in
@@ -24,9 +22,10 @@ struct ITLibraryEngine: LibraryEngine {
     /// `ITLibraryDidChangeNotification` (macOS 13+) arrives on the distributed notification center.
     func changes() -> AsyncStream<Void> {
         AsyncStream { continuation in
-            let observer = ObserverBox(DistributedNotificationCenter.default().addObserver(
-                forName: .init("ITLibraryDidChangeNotification"), object: nil, queue: nil
-            ) { _ in continuation.yield() })
+            let observer = ObserverBox(
+                DistributedNotificationCenter.default().addObserver(
+                    forName: .init("ITLibraryDidChangeNotification"), object: nil, queue: nil
+                ) { _ in continuation.yield() })
             continuation.onTermination = { _ in
                 DistributedNotificationCenter.default().removeObserver(observer.token)
             }
@@ -71,13 +70,14 @@ struct ITLibraryEngine: LibraryEngine {
     }
 
     private static func playlist(_ item: ITLibPlaylist) -> Playlist {
-        let kind: Playlist.Kind = switch item.kind {
-        case .smart: .smart
-        case .genius: .genius
-        case .folder: .folder
-        case .geniusMix: .geniusMix
-        default: .regular
-        }
+        let kind: Playlist.Kind =
+            switch item.kind {
+            case .smart: .smart
+            case .genius: .genius
+            case .folder: .folder
+            case .geniusMix: .geniusMix
+            default: .regular
+            }
         return Playlist(
             id: item.persistentID.uint64Value,
             name: item.name,

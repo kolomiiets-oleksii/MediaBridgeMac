@@ -1,4 +1,10 @@
 /// One Music playlist.
+///
+/// ```swift
+/// for playlist in try await library.playlists() where !playlist.isSystem {
+///     print(playlist.name, playlist.songIDs.count)
+/// }
+/// ```
 public struct Playlist: Sendable, Hashable, Identifiable {
     /// How Music builds the playlist.
     public enum Kind: Sendable, Hashable {
@@ -26,6 +32,10 @@ public struct Playlist: Sendable, Hashable, Identifiable {
     public var songIDs: [UInt64]
 
     init(id: UInt64, name: String, kind: Kind = .regular, isSystem: Bool = false, songIDs: [UInt64] = []) {
-        self.id = id; self.name = name; self.kind = kind; self.isSystem = isSystem; self.songIDs = songIDs
+        self.id = id
+        self.name = name
+        self.kind = kind
+        self.isSystem = isSystem
+        self.songIDs = songIDs
     }
 }

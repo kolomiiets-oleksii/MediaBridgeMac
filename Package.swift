@@ -5,7 +5,7 @@ let package = Package(
     name: "MediaBridgeMac",
     platforms: [.macOS(.v13)],
     products: [
-        .library(name: "MediaBridgeMac", targets: ["MediaBridgeMac"]),
+        .library(name: "MediaBridgeMac", targets: ["MediaBridgeMac"])
     ],
     targets: [
         .target(name: "MediaBridgeMac"),

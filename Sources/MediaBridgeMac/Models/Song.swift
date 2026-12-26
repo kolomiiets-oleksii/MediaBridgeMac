@@ -1,6 +1,12 @@
 import Foundation
 
 /// Value snapshot of one library item. Safe to pass across concurrency domains.
+///
+/// ```swift
+/// for song in try await library.fetch() {
+///     print(song.title, song.artist ?? "Unknown", song.playCount)
+/// }
+/// ```
 public struct Song: Sendable, Hashable, Identifiable {
     /// Persistent ID of the item in the Music library. Not comparable to iOS `MPMediaEntityPersistentID`.
     public let id: UInt64
@@ -51,12 +57,25 @@ public struct Song: Sendable, Hashable, Identifiable {
         lastPlayedDate: Date? = nil, trackNumber: Int = 0, discNumber: Int = 0,
         isCloud: Bool = false, isDRMProtected: Bool = false, hasArtwork: Bool = false
     ) {
-        self.id = id; self.title = title; self.artist = artist; self.albumTitle = albumTitle
-        self.albumArtist = albumArtist; self.genre = genre; self.composer = composer
-        self.kind = kind; self.playCount = playCount; self.skipCount = skipCount
-        self.rating = rating; self.duration = duration; self.releaseDate = releaseDate
-        self.dateAdded = dateAdded; self.lastPlayedDate = lastPlayedDate
-        self.trackNumber = trackNumber; self.discNumber = discNumber
-        self.isCloud = isCloud; self.isDRMProtected = isDRMProtected; self.hasArtwork = hasArtwork
+        self.id = id
+        self.title = title
+        self.artist = artist
+        self.albumTitle = albumTitle
+        self.albumArtist = albumArtist
+        self.genre = genre
+        self.composer = composer
+        self.kind = kind
+        self.playCount = playCount
+        self.skipCount = skipCount
+        self.rating = rating
+        self.duration = duration
+        self.releaseDate = releaseDate
+        self.dateAdded = dateAdded
+        self.lastPlayedDate = lastPlayedDate
+        self.trackNumber = trackNumber
+        self.discNumber = discNumber
+        self.isCloud = isCloud
+        self.isDRMProtected = isDRMProtected
+        self.hasArtwork = hasArtwork
     }
 }

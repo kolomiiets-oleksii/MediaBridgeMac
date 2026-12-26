@@ -1,0 +1,31 @@
+@Tutorial(time: 5) {
+    @Intro(title: "Read your music library") {
+        Make a command line tool that lists your ten most played songs.
+    }
+
+    @Section(title: "Print your top songs") {
+        @ContentAndMedia {
+            Add the package, then ask the library for songs.
+        }
+
+        @Steps {
+            @Step {
+                Create an executable package and add MediaBridgeMac as a dependency.
+
+                @Code(name: "Package.swift", file: "tutorial-01-package.swift")
+            }
+
+            @Step {
+                Create a ``MacMusicLibrary`` and fetch the songs, most played first.
+
+                @Code(name: "main.swift", file: "tutorial-02-fetch.swift")
+            }
+
+            @Step {
+                Print each title and play count, then run `swift run`.
+
+                @Code(name: "main.swift", file: "tutorial-03-print.swift")
+            }
+        }
+    }
+}
