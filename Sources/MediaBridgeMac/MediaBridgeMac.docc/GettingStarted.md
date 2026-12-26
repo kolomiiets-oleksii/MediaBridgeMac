@@ -1,0 +1,62 @@
+# Getting Started
+
+Add the package, read the songs of your library and follow changes.
+
+## Add the package
+
+In your `Package.swift`:
+
+```swift
+.package(url: "https://github.com/kolomiiets-oleksii/MediaBridgeMac.git", from: "0.1.0")
+```
+
+Then add `.product(name: "MediaBridgeMac", package: "MediaBridgeMac")` to your target's dependencies. The package needs macOS 13 or later.
+
+## Read songs
+
+Create one ``MacMusicLibrary`` and keep it. It loads the library on first use and serves later queries from memory.
+
+```swift
+import MediaBridgeMac
+
+let library = MacMusicLibrary()
+
+do {
+    let songs = try await library.fetch(.all.of(kinds: [.song]))
+    print("\(songs.count) songs")
+} catch {
+    print("Could not read the Music library: \(error)")
+}
+```
+
+## Filter and sort
+
+Chain filters, one sort key and a limit on a ``SongQuery``.
+
+```swift
+let query = SongQuery.all
+    .of(kinds: [.song])
+    .matching(text: "queen")
+    .sorted(by: .playCount, .reverse)
+    .limit(10)
+let top = try await library.fetch(query)
+```
+
+## Read a playlist
+
+```swift
+let playlists = try await library.playlists().filter { !$0.isSystem }
+if let first = playlists.first {
+    let songs = try await library.songs(in: first)
+}
+```
+
+## Follow changes
+
+``MacMusicLibrary/changes()`` is experimental. It emits once per library change, and the next fetch sees the new library.
+
+```swift
+for await _ in await library.changes() {
+    let songs = try await library.fetch()
+}
+```

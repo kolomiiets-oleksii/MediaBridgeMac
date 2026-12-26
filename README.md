@@ -1,17 +1,20 @@
 # MediaBridgeMac
 
+[![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fkolomiiets-oleksii%2FMediaBridgeMac%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/kolomiiets-oleksii/MediaBridgeMac)
+[![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fkolomiiets-oleksii%2FMediaBridgeMac%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/kolomiiets-oleksii/MediaBridgeMac)
+
 A Swift package for macOS apps: read the user's Music.app library as typed, `Sendable` Swift models. Sibling of [MediaBridge](https://github.com/kolomiiets-oleksii/MediaBridge) (iOS, MediaPlayer). Read-only, built on `iTunesLibrary`.
 
-**Status: proof of concept.**
+**Status: early release. The API may change before 1.0.**
+
+[Documentation](https://swiftpackageindex.com/kolomiiets-oleksii/MediaBridgeMac/documentation)
 
 Requires macOS 13+, Swift 6.
 
 ## Installation
 
-No release is tagged yet, so depend on `main`:
-
 ```swift
-.package(url: "https://github.com/kolomiiets-oleksii/MediaBridgeMac.git", branch: "main")
+.package(url: "https://github.com/kolomiiets-oleksii/MediaBridgeMac.git", from: "0.1.0")
 ```
 
 ```swift
@@ -54,6 +57,7 @@ A sandboxed, hardened-runtime app reads library metadata (songs, playlists, coun
 ## Demo and tests
 
 ```sh
+cd Example && swift run mbmac-app          # AppKit window with a table of songs
 cd Example && swift run mbmac-demo         # counts, top played, most skipped, playlists
 cd Example && swift run mbmac-demo watch   # one line per library change, Ctrl-C to stop
 swift test
