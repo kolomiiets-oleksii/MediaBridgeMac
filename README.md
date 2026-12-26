@@ -6,6 +6,18 @@ A Swift package for macOS apps: read the user's Music.app library as typed, `Sen
 
 Requires macOS 13+, Swift 6.
 
+## Installation
+
+No release is tagged yet, so depend on `main`:
+
+```swift
+.package(url: "https://github.com/kolomiiets-oleksii/MediaBridgeMac.git", branch: "main")
+```
+
+```swift
+.target(name: "YourApp", dependencies: [.product(name: "MediaBridgeMac", package: "MediaBridgeMac")])
+```
+
 ## Usage
 
 ```swift
@@ -46,3 +58,7 @@ cd Example && swift run mbmac-demo         # counts, top played, most skipped, p
 cd Example && swift run mbmac-demo watch   # one line per library change, Ctrl-C to stop
 swift test
 ```
+
+## Contributing and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). [MIT](LICENSE) licensed.
