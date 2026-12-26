@@ -19,6 +19,10 @@ A sandboxed app reads library metadata with the App Sandbox entitlement alone. T
 
 ## Topics
 
+### Essentials
+
+- <doc:GettingStarted>
+
 ### Library
 
 - ``MacMusicLibrary``
