@@ -1,15 +1,31 @@
+/// One Music playlist.
 public struct Playlist: Sendable, Hashable, Identifiable {
-    public enum Kind: Sendable, Hashable { case regular, smart, genius, folder, geniusMix }
+    /// How Music builds the playlist.
+    public enum Kind: Sendable, Hashable {
+        /// A playlist filled by hand.
+        case regular
+        /// Filled by rules.
+        case smart
+        /// Built by Genius.
+        case genius
+        /// A folder of playlists.
+        case folder
+        /// A Genius Mix.
+        case geniusMix
+    }
 
+    /// Persistent ID of the playlist.
     public let id: UInt64
+    /// Display name.
     public var name: String
+    /// How Music builds the playlist.
     public var kind: Kind
     /// Built-in Music playlist: the Library master playlist and Apple's distinguished ones (Music, Favourite Songs, ...).
     public var isSystem: Bool
     /// IDs of the items in order; resolve with `MacMusicLibrary.songs(in:)`.
     public var songIDs: [UInt64]
 
-    public init(id: UInt64, name: String, kind: Kind = .regular, isSystem: Bool = false, songIDs: [UInt64] = []) {
+    init(id: UInt64, name: String, kind: Kind = .regular, isSystem: Bool = false, songIDs: [UInt64] = []) {
         self.id = id; self.name = name; self.kind = kind; self.isSystem = isSystem; self.songIDs = songIDs
     }
 }

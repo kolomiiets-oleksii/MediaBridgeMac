@@ -1,29 +1,65 @@
 import Foundation
 
-public enum SongSortKey: Sendable { case title, playCount, skipCount, lastPlayed, dateAdded, duration }
-public enum SortOrder: Sendable { case forward, reverse }
+/// The field `SongQuery.sorted(by:_:)` orders by.
+public enum SongSortKey: Sendable {
+    /// Title, ignoring case.
+    case title
+    /// Times played.
+    case playCount
+    /// Times skipped.
+    case skipCount
+    /// Last played date; never played counts as oldest.
+    case lastPlayed
+    /// Date added to the library.
+    case dateAdded
+    /// Length.
+    case duration
+}
 
 /// In-memory filter + sort + limit. Only what `ITLibrary` data supports.
 public struct SongQuery: Sendable {
+    /// Sort direction. Nested so it does not clash with Foundation's `SortOrder`.
+    public enum Order: Sendable {
+        /// Ascending.
+        case forward
+        /// Descending.
+        case reverse
+    }
+
+    /// Case-insensitive match on title, artist, album and album artist.
     public var text: String?
+    /// Item kinds to keep; `nil` keeps all.
     public var kinds: Set<MediaKind>?
+    /// `true` keeps cloud items, `false` local ones, `nil` both.
     public var cloudOnly: Bool?
+    /// Keep items added after this date.
     public var addedAfter: Date?
+    /// Field to sort by.
     public var sortKey: SongSortKey = .title
-    public var order: SortOrder = .forward
+    /// Sort direction.
+    public var order: Order = .forward
+    /// Maximum number of results.
     public var limit: Int?
 
+    /// A query for everything, sorted by title.
     public init() {}
 
+    /// Everything, sorted by title.
     public static var all: SongQuery { SongQuery() }
 
+    /// Sets `text`.
     public func matching(text: String) -> SongQuery { var q = self; q.text = text; return q }
+    /// Sets `kinds`.
     public func of(kinds: Set<MediaKind>) -> SongQuery { var q = self; q.kinds = kinds; return q }
+    /// Sets `cloudOnly`.
     public func cloud(_ value: Bool) -> SongQuery { var q = self; q.cloudOnly = value; return q }
+    /// Sets `addedAfter`.
     public func added(after date: Date) -> SongQuery { var q = self; q.addedAfter = date; return q }
-    public func sorted(by key: SongSortKey, _ order: SortOrder = .forward) -> SongQuery {
+    /// Sets `sortKey` and `order`.
+    public func sorted(by key: SongSortKey, _ order: Order = .forward) -> SongQuery {
         var q = self; q.sortKey = key; q.order = order; return q
     }
+    /// Sets `limit`.
     public func limit(_ n: Int) -> SongQuery { var q = self; q.limit = n; return q }
 
     func apply(to songs: [Song]) -> [Song] {
