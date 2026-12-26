@@ -1,9 +1,9 @@
 name: CI
 
+# macOS runners are the costly part: run only on pull requests that touch code.
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths: ['Sources/**', 'Tests/**', 'Package.swift', '.swift-format', 'Scripts/**', '.github/workflows/ci.yml']
 
 concurrency:
   group: ci-${{ github.ref }}
