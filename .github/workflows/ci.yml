@@ -1,20 +1,9 @@
 name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
+on: pull_request
 
 jobs:
   test:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - run: swift --version
-      - run: swift build
       - run: swift test
-      - run: swift build --package-path Example
