@@ -8,10 +8,8 @@ Requires macOS 13+, Swift 6.
 
 ## Installation
 
-No release is tagged yet, so depend on `main`:
-
 ```swift
-.package(url: "https://github.com/kolomiiets-oleksii/MediaBridgeMac.git", branch: "main")
+.package(url: "https://github.com/kolomiiets-oleksii/MediaBridgeMac.git", from: "0.1.0")
 ```
 
 ```swift
