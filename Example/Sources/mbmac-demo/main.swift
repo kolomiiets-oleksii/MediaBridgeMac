@@ -3,7 +3,7 @@ import MediaBridgeMac
 
 let library = MacMusicLibrary()
 
-// `mbmac-demo watch`: print one line per library change until stopped (Ctrl-C).
+// `mbmac-demo watch`: print a line when the library changes, until stopped (Ctrl-C).
 if CommandLine.arguments.dropFirst().first == "watch" {
     setvbuf(stdout, nil, _IOLBF, 0)  // line-buffered so piped output shows each change
     print("watching; change something in Music (rate, play, add to playlist)...")

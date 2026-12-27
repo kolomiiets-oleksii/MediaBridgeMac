@@ -10,6 +10,12 @@ public actor MacMusicLibrary {
     private let engine: any LibraryEngine
     private var cache: LibrarySnapshot?
 
+    private typealias LoadResult = Result<LibrarySnapshot, MacMusicLibraryError>
+    /// The load in progress, shared by everyone who needs the library meanwhile.
+    private var loading: Task<LoadResult, Never>?
+    /// Goes up with every load and every change, so an outdated load can tell it is outdated.
+    private var loadID = 0
+
     /// Creates a reader for the Music library. Nothing is loaded until first use.
     public init() { self.engine = ITLibraryEngine() }
 
@@ -48,7 +54,8 @@ public actor MacMusicLibrary {
 
     /// Experimental: the system change signal is not yet verified against a real library.
     ///
-    /// One element per library change. The cache is dropped before each element is delivered,
+    /// One element after the library changes; changes that arrive while you are still handling
+    /// one are merged into a single element. The cache is dropped before each element is delivered,
     /// so the next `fetch` sees the new library. The stream ends when the engine's stream ends
     /// or the consumer stops iterating.
     ///
@@ -59,7 +66,7 @@ public actor MacMusicLibrary {
     /// ```
     public func changes() -> AsyncStream<Void> {
         let source = engine.changes()
-        let (stream, continuation) = AsyncStream<Void>.makeStream()
+        let (stream, continuation) = AsyncStream<Void>.makeStream(bufferingPolicy: .bufferingNewest(1))
         let task = Task { [weak self] in
             for await _ in source {
                 guard let self else { break }
@@ -72,7 +79,11 @@ public actor MacMusicLibrary {
         return stream
     }
 
-    private func invalidate() { cache = nil }
+    private func invalidate() {
+        cache = nil
+        loading = nil
+        loadID += 1
+    }
 
     /// Loads the library again, replacing the cached copy.
     ///
@@ -80,13 +91,40 @@ public actor MacMusicLibrary {
     /// try await library.reload()
     /// ```
     public func reload() async throws(MacMusicLibraryError) {
-        cache = try await engine.load()
+        _ = try await load()
     }
 
     private func snapshot() async throws(MacMusicLibraryError) -> LibrarySnapshot {
         if let cache { return cache }
-        let loaded = try await engine.load()
-        cache = loaded
-        return loaded
+        if let loading { return try unwrap(await loading.value) }
+        return try await load()
+    }
+
+    /// Starts a load that later callers can join. Its result is cached only if no change
+    /// or newer load arrived meanwhile.
+    private func load() async throws(MacMusicLibraryError) -> LibrarySnapshot {
+        loadID += 1
+        let id = loadID
+        let task = Task { [engine] () -> LoadResult in
+            do throws(MacMusicLibraryError) {
+                return .success(try await engine.load())
+            } catch {
+                return .failure(error)
+            }
+        }
+        loading = task
+        let result = await task.value
+        if id == loadID {
+            loading = nil
+            if case .success(let loaded) = result { cache = loaded }
+        }
+        return try unwrap(result)
+    }
+
+    private func unwrap(_ result: LoadResult) throws(MacMusicLibraryError) -> LibrarySnapshot {
+        switch result {
+        case .success(let snapshot): return snapshot
+        case .failure(let error): throw error
+        }
     }
 }
