@@ -34,7 +34,7 @@ public struct SongQuery: Sendable {
         case reverse
     }
 
-    /// Case-insensitive match on title, artist, album and album artist.
+    /// Match on title, artist, album and album artist, ignoring case and accents.
     public var text: String?
     /// Item kinds to keep; `nil` keeps all.
     public var kinds: Set<MediaKind>?
@@ -109,7 +109,7 @@ public struct SongQuery: Sendable {
         if let addedAfter, (song.dateAdded ?? .distantPast) <= addedAfter { return false }
         if let text, !text.isEmpty {
             let fields = [song.title, song.artist, song.albumTitle, song.albumArtist]
-            guard fields.contains(where: { $0?.localizedCaseInsensitiveContains(text) == true }) else { return false }
+            guard fields.contains(where: { $0?.localizedStandardContains(text) == true }) else { return false }
         }
         return true
     }

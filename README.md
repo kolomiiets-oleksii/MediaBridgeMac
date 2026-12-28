@@ -37,7 +37,7 @@ let search = try await library.fetch(.all.matching(text: "beatles"))   // title,
 let playlists = try await library.playlists().filter { !$0.isSystem }
 let songs = try await library.songs(in: playlists[0])
 
-// Changes (experimental): one element per library change; the next fetch sees the new library.
+// Changes (experimental): emits after the library changes; the next fetch sees the new library.
 for await _ in await library.changes() {
     print("library now has \(try await library.fetch().count) items")
 }
@@ -59,7 +59,7 @@ A sandboxed, hardened-runtime app reads library metadata (songs, playlists, coun
 ```sh
 cd Example && swift run mbmac-app          # AppKit window with a table of songs
 cd Example && swift run mbmac-demo         # counts, top played, most skipped, playlists
-cd Example && swift run mbmac-demo watch   # one line per library change, Ctrl-C to stop
+cd Example && swift run mbmac-demo watch   # a line when the library changes, Ctrl-C to stop
 swift test
 ```
 

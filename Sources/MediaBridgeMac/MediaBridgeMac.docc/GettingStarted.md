@@ -53,7 +53,7 @@ if let first = playlists.first {
 
 ## Follow changes
 
-``MacMusicLibrary/changes()`` is experimental. It emits once per library change, and the next fetch sees the new library.
+``MacMusicLibrary/changes()`` is experimental. It emits after the library changes (changes in quick succession are merged), and the next fetch sees the new library.
 
 ```swift
 for await _ in await library.changes() {

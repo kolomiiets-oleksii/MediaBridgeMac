@@ -5,7 +5,7 @@ import iTunesLibrary
 /// so they never leave `snapshot()`; callers only see value types.
 struct ITLibraryEngine: LibraryEngine {
     func load() async throws(MacMusicLibraryError) -> LibrarySnapshot {
-        // Detached: the framework is synchronous and loads the whole library (~300 ms per 2k songs).
+        // Detached: the framework is synchronous and loads the whole library (about 1 s for 2k songs).
         let task = Task.detached(priority: .userInitiated) { () -> Result<LibrarySnapshot, MacMusicLibraryError> in
             do {
                 return .success(try Self.snapshot())
@@ -21,7 +21,7 @@ struct ITLibraryEngine: LibraryEngine {
 
     /// `ITLibraryDidChangeNotification` (macOS 13+) arrives on the distributed notification center.
     func changes() -> AsyncStream<Void> {
-        AsyncStream { continuation in
+        AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             let observer = ObserverBox(
                 DistributedNotificationCenter.default().addObserver(
                     forName: .init("ITLibraryDidChangeNotification"), object: nil, queue: nil
