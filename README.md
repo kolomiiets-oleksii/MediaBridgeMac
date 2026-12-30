@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="Sources/MediaBridgeMac/MediaBridgeMac.docc/Resources/logo@2x.png" width="200" alt="MediaBridgeMac logo">
+</div>
+
 # MediaBridgeMac
 
 [![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fkolomiiets-oleksii%2FMediaBridgeMac%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/kolomiiets-oleksii/MediaBridgeMac)
