@@ -1,15 +1,22 @@
 import Foundation
 import MediaBridgeMac
+import os
 
 let library = MacMusicLibrary()
 
-// `mbmac-demo watch`: print a line when the library changes, until stopped (Ctrl-C).
+// Names from the library are personal, so they keep the default privacy. Numbers are public.
+let logger = Logger(subsystem: "MediaBridgeMac.Example", category: "demo")
+
+// `mbmac-demo watch`: log a line when the library changes, until stopped (Ctrl-C).
 if CommandLine.arguments.dropFirst().first == "watch" {
-    setvbuf(stdout, nil, _IOLBF, 0)  // line-buffered so piped output shows each change
-    print("watching; change something in Music (rate, play, add to playlist)...")
+    logger.notice("watching; change something in Music (rate, play, add to playlist)...")
     for await _ in await library.changes() {
-        let count = (try? await library.fetch().count).map(String.init) ?? "?"
-        print("\(Date().formatted(date: .omitted, time: .standard)) library changed, \(count) items")
+        do {
+            let count = try await library.fetch().count
+            logger.notice("library changed, \(count) items")
+        } catch {
+            logger.error("library changed, but reading it failed: \(error, privacy: .public)")
+        }
     }
     exit(0)
 }
@@ -17,24 +24,32 @@ if CommandLine.arguments.dropFirst().first == "watch" {
 do {
     let all = try await library.fetch()
     let songs = all.filter { $0.kind == .song }
-    print("items \(all.count), songs \(songs.count), cloud \(songs.filter(\.isCloud).count)")
+    logger.notice("items \(all.count), songs \(songs.count), cloud \(songs.filter(\.isCloud).count)")
+    let rated = songs.filter { $0.rating > 0 }
+    logger.notice("rated \(rated.count), of them computed by Music \(rated.filter(\.isRatingComputed).count)")
 
-    print("\nTop played")
+    logger.notice("Top played")
     for song in try await library.fetch(.all.of(kinds: [.song]).sorted(by: .playCount, .reverse).limit(5)) {
-        print("  \(song.playCount)x  \(song.title) - \(song.artist ?? "?")")
+        logger.notice("  \(song.playCount)x  \(song.title) - \(song.artist ?? "?")")
     }
 
-    print("\nMost skipped")
+    logger.notice("Most skipped")
     for song in try await library.fetch(.all.of(kinds: [.song]).sorted(by: .skipCount, .reverse).limit(5)) {
-        print("  \(song.skipCount)x  \(song.title) - \(song.artist ?? "?")")
+        logger.notice("  \(song.skipCount)x  \(song.title) - \(song.artist ?? "?")")
     }
 
     let playlists = try await library.playlists()
-    print("\nPlaylists \(playlists.count) (\(playlists.filter { !$0.isSystem }.count) user)")
+    logger.notice("Playlists \(playlists.count) (\(playlists.filter { !$0.isSystem }.count) user)")
     for playlist in playlists.filter({ !$0.isSystem }).prefix(5) {
-        print("  \(playlist.name): \(playlist.songIDs.count)")
+        logger.notice("  \(playlist.name): \(playlist.songIDs.count)")
+    }
+
+    logger.notice("Playlists in folders")
+    for playlist in playlists {
+        guard let folder = playlists.first(where: { $0.id == playlist.parentID }) else { continue }
+        logger.notice("  \(folder.name) / \(playlist.name)")
     }
 } catch {
-    FileHandle.standardError.write(Data("error: \(error)\n".utf8))
+    logger.error("could not read the library: \(error, privacy: .public)")
     exit(1)
 }

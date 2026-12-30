@@ -52,7 +52,7 @@ public actor MacMusicLibrary {
         return playlist.songIDs.compactMap { byID[$0] }
     }
 
-    /// Experimental: the system change signal is not yet verified against a real library.
+    /// Experimental. A change can take several seconds to arrive after the edit in Music.
     ///
     /// One element after the library changes; changes that arrive while you are still handling
     /// one are merged into a single element. The cache is dropped before each element is delivered,
