@@ -7,6 +7,7 @@ import Testing
         #expect(song.kind == .song)
         #expect(song.artist == nil)
         #expect(song.playCount == 0)
+        #expect(!song.isRatingComputed)
         #expect(song.dateAdded == nil)
     }
 

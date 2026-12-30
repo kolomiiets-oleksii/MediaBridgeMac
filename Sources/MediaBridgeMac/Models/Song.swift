@@ -28,8 +28,14 @@ public struct Song: Sendable, Hashable, Identifiable {
     public var playCount: Int
     /// Times skipped.
     public var skipCount: Int
-    /// Rating from 0 to 100.
+    /// Rating from 0 to 100. Music may have computed it; see `isRatingComputed`.
     public var rating: Int
+    /// `true` when Music computed `rating`, `false` when the user set it or there is no rating.
+    ///
+    /// ```swift
+    /// let ratedByUser = songs.filter { $0.rating > 0 && !$0.isRatingComputed }
+    /// ```
+    public var isRatingComputed: Bool
     /// Length in seconds.
     public var duration: TimeInterval
     /// Release date.
@@ -58,7 +64,7 @@ public struct Song: Sendable, Hashable, Identifiable {
         id: UInt64, title: String, artist: String? = nil, albumTitle: String? = nil,
         albumArtist: String? = nil, genre: String = "", composer: String = "",
         kind: MediaKind = .song, playCount: Int = 0, skipCount: Int = 0, rating: Int = 0,
-        duration: TimeInterval = 0, releaseDate: Date? = nil, dateAdded: Date? = nil,
+        isRatingComputed: Bool = false, duration: TimeInterval = 0, releaseDate: Date? = nil, dateAdded: Date? = nil,
         lastPlayedDate: Date? = nil, trackNumber: Int = 0, discNumber: Int = 0,
         isCloud: Bool = false, isDRMProtected: Bool = false, hasArtwork: Bool = false
     ) {
@@ -73,6 +79,7 @@ public struct Song: Sendable, Hashable, Identifiable {
         self.playCount = playCount
         self.skipCount = skipCount
         self.rating = rating
+        self.isRatingComputed = isRatingComputed
         self.duration = duration
         self.releaseDate = releaseDate
         self.dateAdded = dateAdded
