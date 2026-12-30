@@ -31,7 +31,12 @@ public struct Playlist: Sendable, Hashable, Identifiable {
     /// IDs of the items in order; resolve with `MacMusicLibrary.songs(in:)`.
     public var songIDs: [UInt64]
 
-    init(id: UInt64, name: String, kind: Kind = .regular, isSystem: Bool = false, songIDs: [UInt64] = []) {
+    /// Creates a playlist by hand, for example as sample data in tests and previews. This does not add it to the Music library.
+    ///
+    /// ```swift
+    /// let sample = Playlist(id: 1, name: "Road trip", songIDs: [1, 2, 3])
+    /// ```
+    public init(id: UInt64, name: String, kind: Kind = .regular, isSystem: Bool = false, songIDs: [UInt64] = []) {
         self.id = id
         self.name = name
         self.kind = kind

@@ -49,7 +49,12 @@ public struct Song: Sendable, Hashable, Identifiable {
     /// Whether artwork is available. The artwork itself is not exposed.
     public var hasArtwork: Bool
 
-    init(
+    /// Creates a song by hand, for example as sample data in tests and previews. This does not add it to the Music library.
+    ///
+    /// ```swift
+    /// let sample = Song(id: 1, title: "Halo", artist: "Beyoncé", playCount: 42)
+    /// ```
+    public init(
         id: UInt64, title: String, artist: String? = nil, albumTitle: String? = nil,
         albumArtist: String? = nil, genre: String = "", composer: String = "",
         kind: MediaKind = .song, playCount: Int = 0, skipCount: Int = 0, rating: Int = 0,
