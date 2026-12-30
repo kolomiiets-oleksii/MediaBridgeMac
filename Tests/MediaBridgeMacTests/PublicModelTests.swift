@@ -15,6 +15,7 @@ import Testing
         let playlist = Playlist(id: 7, name: "Road trip")
         #expect(playlist.kind == .regular)
         #expect(!playlist.isSystem)
+        #expect(playlist.parentID == nil)
         #expect(playlist.songIDs.isEmpty)
     }
 

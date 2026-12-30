@@ -28,6 +28,16 @@ public struct Playlist: Sendable, Hashable, Identifiable {
     public var kind: Kind
     /// Built-in Music playlist: the Library master playlist and Apple's distinguished ones (Music, Favourite Songs, ...).
     public var isSystem: Bool
+    /// ID of the folder the playlist is in; `nil` at the top level.
+    ///
+    /// ```swift
+    /// let playlists = try await library.playlists()
+    /// for folder in playlists where folder.kind == .folder {
+    ///     let inside = playlists.filter { $0.parentID == folder.id }
+    ///     print(folder.name, inside.map(\.name))
+    /// }
+    /// ```
+    public var parentID: UInt64?
     /// IDs of the items in order; resolve with `MacMusicLibrary.songs(in:)`.
     public var songIDs: [UInt64]
 
@@ -36,11 +46,15 @@ public struct Playlist: Sendable, Hashable, Identifiable {
     /// ```swift
     /// let sample = Playlist(id: 1, name: "Road trip", songIDs: [1, 2, 3])
     /// ```
-    public init(id: UInt64, name: String, kind: Kind = .regular, isSystem: Bool = false, songIDs: [UInt64] = []) {
+    public init(
+        id: UInt64, name: String, kind: Kind = .regular, isSystem: Bool = false, parentID: UInt64? = nil,
+        songIDs: [UInt64] = []
+    ) {
         self.id = id
         self.name = name
         self.kind = kind
         self.isSystem = isSystem
+        self.parentID = parentID
         self.songIDs = songIDs
     }
 }

@@ -85,6 +85,7 @@ struct ITLibraryEngine: LibraryEngine {
             kind: kind,
             // "Library" is the master playlist: primary, but distinguishedKind is none.
             isSystem: item.distinguishedKind != .kindNone || item.isPrimary,
+            parentID: item.parentID?.uint64Value,
             songIDs: item.items.map { $0.persistentID.uint64Value }
         )
     }
