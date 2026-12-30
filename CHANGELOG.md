@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+### Added
+
+- Public initializers for `Song` and `Playlist`, for sample data in tests and previews.
+
 ## [0.1.1] - 2026-12-28
 
 ### Fixed
