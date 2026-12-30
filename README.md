@@ -61,11 +61,17 @@ A sandboxed, hardened-runtime app reads library metadata (songs, playlists, coun
 ## Demo and tests
 
 ```sh
-cd Example && swift run mbmac-app          # AppKit window with a table of songs
-cd Example && swift run mbmac-demo         # counts, top played, most skipped, playlists
-cd Example && swift run mbmac-demo watch   # a line when the library changes, Ctrl-C to stop
-swift test
+cd Example
+swift run mbmac-app           # AppKit window with a table of songs
+
+export OS_ACTIVITY_DT_MODE=YES # show log messages in the terminal
+swift run mbmac-demo          # counts, top played, most skipped, playlists
+swift run mbmac-demo watch    # a line when the library changes, Ctrl-C to stop
 ```
+
+The demo writes to the system log with `Logger`. In Console, filter by the subsystem `MediaBridgeMac.Example`; song and playlist names show as `<private>` there.
+
+Run the tests with `swift test` in the package folder.
 
 ## Contributing and license
 
