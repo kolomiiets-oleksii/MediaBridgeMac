@@ -57,6 +57,7 @@ struct ITLibraryEngine: LibraryEngine {
             playCount: item.playCount,
             skipCount: item.skipCount,
             rating: item.rating,
+            isRatingComputed: item.isRatingComputed,
             duration: TimeInterval(item.totalTime) / 1000,
             releaseDate: item.releaseDate,
             dateAdded: item.addedDate,

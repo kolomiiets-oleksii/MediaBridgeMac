@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ### Added
 
 - Public initializers for `Song` and `Playlist`, for sample data in tests and previews.
+- `Song.isRatingComputed`: tells a rating Music computed from one the user set.
 
 ## [0.1.1] - 2026-12-28
 
