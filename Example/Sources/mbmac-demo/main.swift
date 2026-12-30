@@ -18,6 +18,8 @@ do {
     let all = try await library.fetch()
     let songs = all.filter { $0.kind == .song }
     print("items \(all.count), songs \(songs.count), cloud \(songs.filter(\.isCloud).count)")
+    let rated = songs.filter { $0.rating > 0 }
+    print("rated \(rated.count), of them computed by Music \(rated.filter(\.isRatingComputed).count)")
 
     print("\nTop played")
     for song in try await library.fetch(.all.of(kinds: [.song]).sorted(by: .playCount, .reverse).limit(5)) {
@@ -33,6 +35,12 @@ do {
     print("\nPlaylists \(playlists.count) (\(playlists.filter { !$0.isSystem }.count) user)")
     for playlist in playlists.filter({ !$0.isSystem }).prefix(5) {
         print("  \(playlist.name): \(playlist.songIDs.count)")
+    }
+
+    print("\nPlaylists in folders")
+    for playlist in playlists {
+        guard let folder = playlists.first(where: { $0.id == playlist.parentID }) else { continue }
+        print("  \(folder.name) / \(playlist.name)")
     }
 } catch {
     FileHandle.standardError.write(Data("error: \(error)\n".utf8))

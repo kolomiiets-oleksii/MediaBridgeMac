@@ -10,6 +10,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - `Song.isRatingComputed`: tells a rating Music computed from one the user set.
 - `Playlist.parentID`: the folder a playlist is in.
 
+### Fixed
+
+- `changes()` now reports library changes. It listened for the wrong notification name, so it never fired and the cache was never dropped.
+
 ## [0.1.1] - 2026-12-28
 
 ### Fixed

@@ -19,12 +19,12 @@ struct ITLibraryEngine: LibraryEngine {
         }
     }
 
-    /// `ITLibraryDidChangeNotification` (macOS 13+) arrives on the distributed notification center.
+    /// Arrives on the distributed notification center. Use the constant: its value is not its name.
     func changes() -> AsyncStream<Void> {
         AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             let observer = ObserverBox(
                 DistributedNotificationCenter.default().addObserver(
-                    forName: .init("ITLibraryDidChangeNotification"), object: nil, queue: nil
+                    forName: .ITLibraryDidChange, object: nil, queue: nil
                 ) { _ in continuation.yield() })
             continuation.onTermination = { _ in
                 DistributedNotificationCenter.default().removeObserver(observer.token)
