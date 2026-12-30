@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
 ### Added
 
 - Public initializers for `Song` and `Playlist`, for sample data in tests and previews.
@@ -37,6 +39,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Getting Started guide and tutorial in the documentation.
 - Format check, tests and coverage report in CI.
 
-[Unreleased]: https://github.com/kolomiiets-oleksii/MediaBridgeMac/compare/0.1.1...HEAD
+[Unreleased]: https://github.com/kolomiiets-oleksii/MediaBridgeMac/compare/0.2.0...HEAD
+[0.2.0]: https://github.com/kolomiiets-oleksii/MediaBridgeMac/compare/0.1.1...0.2.0
 [0.1.1]: https://github.com/kolomiiets-oleksii/MediaBridgeMac/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/kolomiiets-oleksii/MediaBridgeMac/releases/tag/0.1.0

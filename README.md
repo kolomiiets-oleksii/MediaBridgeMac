@@ -18,7 +18,7 @@ Requires macOS 13+, Swift 6.
 ## Installation
 
 ```swift
-.package(url: "https://github.com/kolomiiets-oleksii/MediaBridgeMac.git", from: "0.1.0")
+.package(url: "https://github.com/kolomiiets-oleksii/MediaBridgeMac.git", from: "0.2.0")
 ```
 
 ```swift
