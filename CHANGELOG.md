@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-31
+
 ### Added
 
 - `MacMusicLibraryError.accessDenied`: the person did not allow access to the library. A `switch` over the error needs the new case.
@@ -51,7 +53,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Getting Started guide and tutorial in the documentation.
 - Format check, tests and coverage report in CI.
 
-[Unreleased]: https://github.com/kolomiiets-oleksii/MediaBridgeMac/compare/0.2.0...HEAD
+[Unreleased]: https://github.com/kolomiiets-oleksii/MediaBridgeMac/compare/0.3.0...HEAD
+[0.3.0]: https://github.com/kolomiiets-oleksii/MediaBridgeMac/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/kolomiiets-oleksii/MediaBridgeMac/compare/0.1.1...0.2.0
 [0.1.1]: https://github.com/kolomiiets-oleksii/MediaBridgeMac/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/kolomiiets-oleksii/MediaBridgeMac/releases/tag/0.1.0
