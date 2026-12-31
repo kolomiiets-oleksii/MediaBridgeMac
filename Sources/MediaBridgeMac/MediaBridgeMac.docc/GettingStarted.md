@@ -12,6 +12,17 @@ In your `Package.swift`:
 
 Then add `.product(name: "MediaBridgeMac", package: "MediaBridgeMac")` to your target's dependencies. The package needs macOS 13 or later.
 
+## Ask for permission
+
+Add `NSAppleMusicUsageDescription` to your app's Info.plist, with the reason your app reads the library:
+
+```xml
+<key>NSAppleMusicUsageDescription</key>
+<string>Shows the songs you play most.</string>
+```
+
+macOS asks the person for access the first time your app reads the library, and that call waits until they answer. Without the key, macOS refuses an app built with a current SDK and shows no dialog; the call throws ``MacMusicLibraryError/libraryUnavailable(_:)``.
+
 ## Read songs
 
 Create one ``MacMusicLibrary`` and keep it. It loads the library on first use and serves later queries from memory.
