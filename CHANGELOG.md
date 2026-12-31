@@ -4,6 +4,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+### Added
+
+- `MacMusicLibraryError.accessDenied`: the person did not allow access to the library. A `switch` over the error needs the new case.
+
+### Changed
+
+- `libraryUnavailable` says when the app's Info.plist has no `NSAppleMusicUsageDescription`.
+
 ### Fixed
 
 - The documentation says that an app needs `NSAppleMusicUsageDescription` and the person's permission. It said the App Sandbox entitlement was enough.

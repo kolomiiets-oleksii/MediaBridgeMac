@@ -48,7 +48,7 @@ for await _ in await library.changes() {
 ```
 
 - The library loads once on first use and is served from memory. `reload()` refreshes it by hand; `changes()` drops the cache for you.
-- Errors are typed: `MacMusicLibraryError.libraryUnavailable` when the library cannot be opened, for example without `NSAppleMusicUsageDescription` (see [Permission and sandbox](#permission-and-sandbox)).
+- Errors are typed: `MacMusicLibraryError.accessDenied` when the person did not allow access, `libraryUnavailable` when the library cannot be opened, for example without `NSAppleMusicUsageDescription` (see [Permission and sandbox](#permission-and-sandbox)).
 
 ## What it can read
 
@@ -64,6 +64,7 @@ Add `NSAppleMusicUsageDescription` to your app's Info.plist, with the reason you
 ```
 
 - macOS asks the person for access the first time your app reads the library. The first call, for example `fetch()`, waits until they answer.
+- After Don't Allow, calls throw `accessDenied` and macOS does not ask again. The person can change it in System Settings > Privacy & Security > Media & Apple Music.
 - Without the key, macOS refuses an app built with a current SDK and shows no dialog. The call throws `libraryUnavailable`.
 - A tool started from a terminal may show no dialog, so test the permission in an app.
 

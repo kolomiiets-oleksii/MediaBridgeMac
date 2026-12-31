@@ -21,7 +21,7 @@ Add `NSAppleMusicUsageDescription` to your app's Info.plist, with the reason you
 <string>Shows the songs you play most.</string>
 ```
 
-macOS asks the person for access the first time your app reads the library, and that call waits until they answer. Without the key, macOS refuses an app built with a current SDK and shows no dialog; the call throws ``MacMusicLibraryError/libraryUnavailable(_:)``.
+macOS asks the person for access the first time your app reads the library, and that call waits until they answer. After Don't Allow, calls throw ``MacMusicLibraryError/accessDenied`` and macOS does not ask again; the person can change it in System Settings > Privacy & Security > Media & Apple Music. Without the key, macOS refuses an app built with a current SDK and shows no dialog; the call throws ``MacMusicLibraryError/libraryUnavailable(_:)``.
 
 ## Read songs
 

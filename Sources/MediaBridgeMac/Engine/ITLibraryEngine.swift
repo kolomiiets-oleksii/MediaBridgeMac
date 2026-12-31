@@ -1,4 +1,5 @@
 import Foundation
+import MusicKit
 import iTunesLibrary
 
 /// The only file that imports `iTunesLibrary`. `ITLib*` objects are not `Sendable`,
@@ -10,12 +11,32 @@ struct ITLibraryEngine: LibraryEngine {
             do {
                 return .success(try Self.snapshot())
             } catch {
-                return .failure(.libraryUnavailable(String(describing: error)))
+                // Read the status only now: read before the person answers, it can stay outdated.
+                return .failure(
+                    Self.failure(
+                        String(describing: error),
+                        permission: MusicAuthorization.currentStatus,
+                        hasUsageDescription: Bundle.main.object(forInfoDictionaryKey: Self.usageKey) != nil))
             }
         }
         switch await task.value {
         case .success(let snapshot): return snapshot
         case .failure(let error): throw error
+        }
+    }
+
+    private static let usageKey = "NSAppleMusicUsageDescription"
+
+    /// The framework's error is the same for a refusal and for a missing Info.plist key,
+    /// so the permission status and the key tell them apart.
+    static func failure(
+        _ message: String, permission: MusicAuthorization.Status, hasUsageDescription: Bool
+    ) -> MacMusicLibraryError {
+        switch permission {
+        case .denied, .restricted: .accessDenied
+        case .notDetermined where !hasUsageDescription:
+            .libraryUnavailable("The app's Info.plist has no \(usageKey). \(message)")
+        default: .libraryUnavailable(message)
         }
     }
 
