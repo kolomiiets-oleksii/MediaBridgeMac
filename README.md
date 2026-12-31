@@ -48,15 +48,26 @@ for await _ in await library.changes() {
 ```
 
 - The library loads once on first use and is served from memory. `reload()` refreshes it by hand; `changes()` drops the cache for you.
-- Errors are typed: `MacMusicLibraryError.libraryUnavailable` when Music is not set up or the framework refuses.
+- Errors are typed: `MacMusicLibraryError.libraryUnavailable` when the library cannot be opened, for example without `NSAppleMusicUsageDescription` (see [Permission and sandbox](#permission-and-sandbox)).
 
 ## What it can read
 
 Your app reads the Music library of the Mac it runs on, for the signed-in macOS user. It cannot reach another Mac, an iPhone or the Apple Music catalog: no network, no iCloud API, no playback, no writes. Cloud songs appear as library entries (`Song.isCloud`), with the same metadata.
 
-## Sandbox
+## Permission and sandbox
 
-A sandboxed, hardened-runtime app reads library metadata (songs, playlists, counts, dates) with the App Sandbox entitlement alone; no Music entitlement is needed. `com.apple.security.assets.music.read-only` is only for reading the audio files, which this package does not do. Checked with ad-hoc signing; Developer ID and App Store signing are not tested.
+Add `NSAppleMusicUsageDescription` to your app's Info.plist, with the reason your app reads the library:
+
+```xml
+<key>NSAppleMusicUsageDescription</key>
+<string>Shows the songs you play most.</string>
+```
+
+- macOS asks the person for access the first time your app reads the library. The first call, for example `fetch()`, waits until they answer.
+- Without the key, macOS refuses an app built with a current SDK and shows no dialog. The call throws `libraryUnavailable`.
+- A tool started from a terminal may show no dialog, so test the permission in an app.
+
+A sandboxed app needs the App Sandbox entitlement and no Music entitlement. `com.apple.security.assets.music.read-only` is only for reading the audio files, which this package does not do. Checked on macOS 27.2 with Apple Development signing and the hardened runtime; Developer ID and App Store signing are not tested.
 
 ## Demo and tests
 

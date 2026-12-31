@@ -8,6 +8,7 @@
 /// }
 /// ```
 public enum MacMusicLibraryError: Error, Sendable, Equatable {
-    /// The Music library could not be opened (Music not set up, framework refused).
+    /// The Music library could not be opened. In an app, first check that the Info.plist
+    /// has `NSAppleMusicUsageDescription`: without it macOS refuses access.
     case libraryUnavailable(String)
 }

@@ -19,7 +19,7 @@ let songs = try await library.songs(in: playlists[0])
 
 Build a ``SongQuery`` by chaining filters (text, kinds, cloud, date added), one sort key and a limit. ``MacMusicLibrary/changes()`` (experimental) emits after the library changes and drops the cached snapshot, so the next fetch sees the new library.
 
-A sandboxed app reads library metadata with the App Sandbox entitlement alone. The Music read-only entitlement is only needed to read audio files, which this package does not do.
+An app needs `NSAppleMusicUsageDescription` in its Info.plist, and the person must allow access; see <doc:GettingStarted>. A sandboxed app needs no Music entitlement: the Music read-only entitlement is only for reading audio files, which this package does not do.
 
 ## Topics
 
