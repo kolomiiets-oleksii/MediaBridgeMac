@@ -7,7 +7,7 @@ Add the package, read the songs of your library and follow changes.
 In your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/kolomiiets-oleksii/MediaBridgeMac.git", from: "0.2.0")
+.package(url: "https://github.com/kolomiiets-oleksii/MediaBridgeMac.git", from: "0.3.0")
 ```
 
 Then add `.product(name: "MediaBridgeMac", package: "MediaBridgeMac")` to your target's dependencies. The package needs macOS 13 or later.
